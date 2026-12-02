@@ -70,7 +70,9 @@ def fetch_actor(
     enriched_at = now or datetime.now(UTC)
     user = client.get_user(actor_id)
     if user is None:
-        return ActorProfile(actor_id=actor_id, status="missing", _enriched_at=enriched_at)
+        return ActorProfile(
+            actor_id=actor_id, status="missing", _enriched_at=enriched_at
+        )
 
     return ActorProfile(
         actor_id=actor_id,
@@ -115,18 +117,22 @@ def select_candidates(
     Returns (total_in_scope, candidates_to_fetch).
     """
     placeholders = ", ".join("?" for _ in ENRICH_EVENT_TYPES)
-    rows = _duckdb(config).execute(
-        f"""
+    rows = (
+        _duckdb(config)
+        .execute(
+            f"""
         select actor_id, arg_max(actor_login, created_at) as actor_login, count(*) as n
-        from read_parquet('s3://{config.s3_raw_bucket}/silver/events')
+        from read_parquet('s3://{config.s3_raw_bucket}/silver/events/*.parquet')
         where event_type in ({placeholders})
           and not actor_is_bot
           and actor_id is not null
         group by actor_id
         order by n desc, actor_id
         """,
-        list(ENRICH_EVENT_TYPES),
-    ).fetchall()
+            list(ENRICH_EVENT_TYPES),
+        )
+        .fetchall()
+    )
     candidates = [Candidate(a, login, n) for a, login, n in rows if a not in exclude]
     if max_actors is not None:
         candidates = candidates[:max_actors]
@@ -161,6 +167,12 @@ def enrich(
             )
             logger.info(
                 "%d/%d actors | %.1f/s | ETA %.0f min | found=%d missing=%d | API budget %s",
-                i, len(candidates), rate, eta_min, stats["found"], stats["missing"], budget,
+                i,
+                len(candidates),
+                rate,
+                eta_min,
+                stats["found"],
+                stats["missing"],
+                budget,
             )
     return stats

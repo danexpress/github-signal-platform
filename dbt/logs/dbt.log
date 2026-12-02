@@ -10376,3 +10376,1167 @@ alter view "warehouse"."main"."gold_authentic_trending__dbt_int" rename to "gold
 [0m03:36:42.898652 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10accbc20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10af3b1b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10af3ae90>]}
 [0m03:36:42.898808 [debug] [MainThread]: Flushing usage events
 [0m03:36:43.439304 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m03:44:43.576136 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108a59fd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109c8f750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109c8fb10>]}
+
+
+============================== 03:44:43.579383 | 43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c ==============================
+[0m03:44:43.579383 [info ] [MainThread]: Running with dbt=1.11.17
+[0m03:44:43.579725 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'log_format': 'default', 'use_experimental_parser': 'False', 'static_parser': 'True', 'use_colors': 'True', 'log_path': '/Users/fredoffei/Documents/github-signal-platform/dbt/logs', 'debug': 'False', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'version_check': 'True', 'profiles_dir': '/Users/fredoffei/Documents/github-signal-platform/dbt', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'invocation_command': 'dbt run --select silver_events gold_trending_repos', 'target_path': 'None', 'no_print': 'None', 'warn_error': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'fail_fast': 'False', 'cache_selected_only': 'False'}
+[0m03:44:43.707227 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108f215b0>]}
+[0m03:44:43.731396 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109df2be0>]}
+[0m03:44:43.732819 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m03:44:43.776263 [debug] [MainThread]: checksum: 6b6411fb925d7fe017d7428f9d9af996704b52c1bbfb75b401b39f0bcbc3f5dc, vars: {}, profile: , target: , version: 1.11.17
+[0m03:44:43.899559 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m03:44:43.899820 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m03:44:43.899944 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m03:44:43.926251 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109ebe550>]}
+[0m03:44:43.980980 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/manifest.json
+[0m03:44:43.983127 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/semantic_manifest.json
+[0m03:44:43.991399 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a397f20>]}
+[0m03:44:43.991748 [info ] [MainThread]: Found 6 models, 23 data tests, 1 operation, 2 sources, 513 macros
+[0m03:44:43.992043 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a50f230>]}
+[0m03:44:43.993178 [info ] [MainThread]: 
+[0m03:44:43.993374 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m03:44:43.993496 [info ] [MainThread]: 
+[0m03:44:43.993728 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m03:44:43.995820 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_warehouse'
+[0m03:44:44.043501 [debug] [ThreadPool]: Using duckdb connection "list_warehouse"
+[0m03:44:44.043816 [debug] [ThreadPool]: On list_warehouse: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "list_warehouse"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"warehouse"'
+    
+  
+  
+[0m03:44:44.044000 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m03:44:44.250976 [debug] [ThreadPool]: SQL status: OK in 0.207 seconds
+[0m03:44:44.251770 [debug] [ThreadPool]: On list_warehouse: Close
+[0m03:44:44.252154 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_warehouse, now create_warehouse_main)
+[0m03:44:44.252389 [debug] [ThreadPool]: Creating schema "database: "warehouse"
+schema: "main"
+"
+[0m03:44:44.256244 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m03:44:44.256497 [debug] [ThreadPool]: On create_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "create_warehouse_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='warehouse'
+        and type != 'duckdb'
+    
+  
+[0m03:44:44.256621 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m03:44:44.258570 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m03:44:44.259183 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m03:44:44.259300 [debug] [ThreadPool]: On create_warehouse_main: BEGIN
+[0m03:44:44.259878 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m03:44:44.260042 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m03:44:44.260168 [debug] [ThreadPool]: On create_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "create_warehouse_main"} */
+
+    
+    
+        create schema if not exists "warehouse"."main"
+    
+[0m03:44:44.260786 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m03:44:44.261167 [debug] [ThreadPool]: On create_warehouse_main: COMMIT
+[0m03:44:44.261299 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m03:44:44.261405 [debug] [ThreadPool]: On create_warehouse_main: COMMIT
+[0m03:44:44.261696 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m03:44:44.261890 [debug] [ThreadPool]: On create_warehouse_main: Close
+[0m03:44:44.262613 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_warehouse_main, now list_warehouse_main)
+[0m03:44:44.265436 [debug] [ThreadPool]: Using duckdb connection "list_warehouse_main"
+[0m03:44:44.265643 [debug] [ThreadPool]: On list_warehouse_main: BEGIN
+[0m03:44:44.265753 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m03:44:44.266082 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m03:44:44.266185 [debug] [ThreadPool]: Using duckdb connection "list_warehouse_main"
+[0m03:44:44.266287 [debug] [ThreadPool]: On list_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "list_warehouse_main"} */
+select
+      'warehouse' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'warehouse'
+  
+[0m03:44:44.280304 [debug] [ThreadPool]: SQL status: OK in 0.014 seconds
+[0m03:44:44.281365 [debug] [ThreadPool]: On list_warehouse_main: ROLLBACK
+[0m03:44:44.283004 [debug] [ThreadPool]: On list_warehouse_main: Close
+[0m03:44:44.283591 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a5b3d40>]}
+[0m03:44:44.283815 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:44:44.283935 [debug] [MainThread]: On master: BEGIN
+[0m03:44:44.284036 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m03:44:44.284319 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m03:44:44.284475 [debug] [MainThread]: On master: COMMIT
+[0m03:44:44.284583 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:44:44.284679 [debug] [MainThread]: On master: COMMIT
+[0m03:44:44.284872 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m03:44:44.287868 [debug] [MainThread]: Writing injected SQL for node "operation.github_signal.github_signal-on-run-start-0"
+[0m03:44:44.290481 [info ] [MainThread]: 1 of 1 START hook: github_signal.on-run-start.0 ................................ [RUN]
+[0m03:44:44.290832 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:44:44.290966 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "master"} */
+
+  INSTALL httpfs;
+  LOAD httpfs;
+  CREATE OR REPLACE SECRET minio_s3 (
+    TYPE S3,
+    KEY_ID 'ghsignal',
+    SECRET 'ghsignal_dev_password',
+    REGION 'us-east-1',
+    ENDPOINT 'localhost:9000',
+    URL_STYLE 'path',
+    USE_SSL false
+  );
+
+[0m03:44:44.291842 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m03:44:44.292322 [info ] [MainThread]: 1 of 1 OK hook: github_signal.on-run-start.0 ................................... [[32mOK[0m in 0.01s]
+[0m03:44:44.292460 [info ] [MainThread]: 
+[0m03:44:44.292592 [debug] [MainThread]: On master: Close
+[0m03:44:44.294100 [debug] [Thread-1 (]: Began running node model.github_signal.silver_events
+[0m03:44:44.294372 [info ] [Thread-1 (]: 1 of 2 START sql external model main.silver_events ............................. [RUN]
+[0m03:44:44.294584 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_warehouse_main, now model.github_signal.silver_events)
+[0m03:44:44.294728 [debug] [Thread-1 (]: Began compiling node model.github_signal.silver_events
+[0m03:44:44.296838 [debug] [Thread-1 (]: Writing injected SQL for node "model.github_signal.silver_events"
+[0m03:44:44.297505 [debug] [Thread-1 (]: Began executing node model.github_signal.silver_events
+[0m03:44:44.298471 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:44:44.298725 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+select database_name, type from duckdb_databases()
+[0m03:44:44.299007 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m03:44:44.299652 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m03:44:44.300232 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:44:44.300369 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('warehouse')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m03:44:44.306385 [debug] [Thread-1 (]: SQL status: OK in 0.006 seconds
+[0m03:44:44.334433 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:44:44.334710 [debug] [Thread-1 (]: On model.github_signal.silver_events: BEGIN
+[0m03:44:44.335458 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:44:44.335665 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:44:44.335844 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+    
+
+    create  table
+      "warehouse"."main"."silver_events__dbt_tmp"
+  
+    
+    as (
+      
+
+with raw as (
+    -- DuckDB reads the full Parquet dataset in one go
+    select *
+    from read_parquet(
+        's3://github-signal-raw/raw/gharchive/**/*.parquet',
+        hive_partitioning = true,
+        union_by_name = true
+    )
+),
+
+parsed as (
+    select
+        -- Identity
+        id as event_id,
+        type as event_type,
+
+        -- Actor
+        actor_id,
+        actor_login,
+        -- Bot detection: GitHub app accounts end with [bot], many service accounts use -bot suffix
+        case
+            when actor_login ilike '%[bot]' then true
+            when actor_login ilike '%-bot' then true
+            when actor_login in ('dependabot', 'renovate', 'github-actions', 'codecov-io') then true
+            else false
+        end as actor_is_bot,
+
+        -- Repo + Org
+        repo_id,
+        repo_name,
+        org_id,
+        org_login,
+
+        -- Time
+        created_at,
+        cast(created_at as date) as event_date,
+        extract(hour from created_at) as event_hour,
+
+        -- Common payload fields (flattened out of JSON for typed access)
+        -- Using try_* to tolerate schema drift across years
+        try_cast(json_extract_string(payload_json, '$.action') as varchar) as payload_action,
+        try_cast(json_extract_string(payload_json, '$.ref') as varchar) as payload_ref,
+        try_cast(json_extract_string(payload_json, '$.ref_type') as varchar) as payload_ref_type,
+        try_cast(json_extract(payload_json, '$.pull_request.number') as bigint) as pr_number,
+        try_cast(json_extract(payload_json, '$.issue.number') as bigint) as issue_number,
+        try_cast(json_extract(payload_json, '$.size') as integer) as push_commits_count,
+        try_cast(json_extract(payload_json, '$.distinct_size') as integer) as push_distinct_commits,
+
+        -- Keep raw payload for downstream enrichment
+        payload_json,
+
+        -- Audit from bronze
+        
+
+        -- Row-number for dedup (keep the most recently ingested version per event_id)
+        row_number() over (
+            partition by id
+            order by created_at desc
+        ) as _rn
+
+    from raw
+    where id is not null
+      and type is not null
+      and created_at is not null
+)
+
+select
+    event_id,
+    event_type,
+    actor_id,
+    actor_login,
+    actor_is_bot,
+    repo_id,
+    repo_name,
+    org_id,
+    org_login,
+    created_at,
+    event_date,
+    event_hour,
+    payload_action,
+    payload_ref,
+    payload_ref_type,
+    pr_number,
+    issue_number,
+    push_commits_count,
+    push_distinct_commits,
+    payload_json,
+    current_timestamp as _processed_at
+from parsed
+where _rn = 1
+    );
+    
+  
+[0m03:44:53.718534 [debug] [Thread-1 (]: SQL status: OK in 9.382 seconds
+[0m03:44:53.721844 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:44:53.722133 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+    select count(*) as row_count from "warehouse"."main"."silver_events__dbt_tmp"
+  
+[0m03:44:53.723851 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m03:44:53.725653 [debug] [Thread-1 (]: Writing runtime sql for node "model.github_signal.silver_events"
+[0m03:44:53.726483 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:44:53.726637 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+[0m03:44:53.726790 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:44:53.728922 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:44:53.729122 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+copy "warehouse"."main"."silver_events__dbt_tmp" to 's3://github-signal-raw/silver/events/data.parquet' (overwrite_or_ignore True, format parquet)
+[0m03:45:02.902805 [debug] [Thread-1 (]: SQL status: OK in 9.173 seconds
+[0m03:45:02.905520 [debug] [Thread-1 (]: Writing runtime sql for node "model.github_signal.silver_events"
+[0m03:45:02.906447 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:45:02.906616 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      create or replace view "warehouse"."main"."silver_events__dbt_int" as (
+        select * from read_parquet('s3://github-signal-raw/silver/events/data.parquet', union_by_name=False)
+        -- if relation is empty, filter by all columns having null values
+        
+      );
+    
+[0m03:45:02.921451 [debug] [Thread-1 (]: SQL status: OK in 0.015 seconds
+[0m03:45:02.932198 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:45:02.932449 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+alter view "warehouse"."main"."silver_events" rename to "silver_events__dbt_backup"
+[0m03:45:02.934068 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m03:45:02.935689 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:45:02.935892 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+alter view "warehouse"."main"."silver_events__dbt_int" rename to "silver_events"
+[0m03:45:02.936226 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:45:02.942798 [debug] [Thread-1 (]: On model.github_signal.silver_events: COMMIT
+[0m03:45:02.943052 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:45:02.943189 [debug] [Thread-1 (]: On model.github_signal.silver_events: COMMIT
+[0m03:45:02.991498 [debug] [Thread-1 (]: SQL status: OK in 0.048 seconds
+[0m03:45:02.996921 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:45:02.997209 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      drop view if exists "warehouse"."main"."silver_events__dbt_backup" cascade
+    
+[0m03:45:02.998968 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m03:45:03.000368 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:45:03.000543 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      drop table if exists "warehouse"."main"."silver_events__dbt_tmp" cascade
+    
+[0m03:45:03.017069 [debug] [Thread-1 (]: SQL status: OK in 0.016 seconds
+[0m03:45:03.025029 [debug] [Thread-1 (]: On model.github_signal.silver_events: Close
+[0m03:45:03.048052 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a562090>]}
+[0m03:45:03.048835 [info ] [Thread-1 (]: 1 of 2 OK created sql external model main.silver_events ........................ [[32mOK[0m in 18.74s]
+[0m03:45:03.049173 [debug] [Thread-1 (]: Finished running node model.github_signal.silver_events
+[0m03:45:03.052789 [debug] [Thread-1 (]: Began running node model.github_signal.gold_trending_repos
+[0m03:45:03.053248 [info ] [Thread-1 (]: 2 of 2 START sql external model main.gold_trending_repos ....................... [RUN]
+[0m03:45:03.053568 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.github_signal.silver_events, now model.github_signal.gold_trending_repos)
+[0m03:45:03.053741 [debug] [Thread-1 (]: Began compiling node model.github_signal.gold_trending_repos
+[0m03:45:03.058971 [debug] [Thread-1 (]: Writing injected SQL for node "model.github_signal.gold_trending_repos"
+[0m03:45:03.061286 [debug] [Thread-1 (]: Began executing node model.github_signal.gold_trending_repos
+[0m03:45:03.063843 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.064273 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: BEGIN
+[0m03:45:03.064489 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m03:45:03.065611 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m03:45:03.065999 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.066279 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+
+    
+
+    create  table
+      "warehouse"."main"."gold_trending_repos__dbt_tmp"
+  
+    
+    as (
+      -- depends_on: "warehouse"."main"."silver_events"
+
+
+
+with events as (
+    select *
+    from read_parquet('s3://github-signal-raw/silver/events/*.parquet')
+    where actor_is_bot = false      -- gold is human-signal only
+),
+
+repo_counts as (
+    select
+        repo_id,
+        arg_max(repo_name, created_at) as repo_name,   -- latest name per repo_id
+
+        -- Event counts per repo (these stay the same)
+        count(*) filter (where event_type = 'WatchEvent')                    as stars,
+        count(*) filter (where event_type = 'ForkEvent')                     as forks,
+        count(*) filter (
+            where event_type = 'PullRequestEvent' and payload_action = 'opened'
+        )                                                                    as pr_opens,
+        count(*) filter (
+            where event_type = 'IssuesEvent' and payload_action = 'opened'
+        )                                                                    as issue_opens,
+        count(*) filter (where event_type = 'ReleaseEvent')                  as releases,
+        count(*) filter (where event_type = 'PushEvent')                     as pushes,
+        count(*) filter (where event_type = 'PullRequestReviewEvent')        as pr_reviews,
+
+        count(distinct case when event_type = 'WatchEvent' then actor_id end)       as unique_starrers,
+        count(distinct case when event_type = 'ForkEvent' then actor_id end)        as unique_forkers,
+        count(distinct case when event_type = 'PullRequestEvent' then actor_id end) as unique_pr_authors,
+        count(distinct actor_id)                                             as unique_human_actors,
+
+        min(created_at)                                                      as first_event_at,
+        max(created_at)                                                      as last_event_at
+    from events
+    where repo_id is not null
+    group by repo_id                                 -- only repo_id in GROUP BY
+),
+
+scored as (
+    select
+        *,
+
+        -- Composite trending score — weighted by signal strength
+        -- Forks and PRs beat stars because they require more intent
+        (
+            stars * 3
+            + forks * 5
+            + pr_opens * 10
+            + issue_opens * 2
+            + releases * 15
+            + pr_reviews * 4
+        ) as trending_score,
+
+        -- A simpler "engagement depth" ratio
+        case
+            when stars = 0 then null
+            else round(forks::numeric / stars, 3)
+        end as fork_to_star_ratio,
+
+        -- Flags for suspicious patterns (narrow, high-count = star bomb signal)
+        case
+            when stars > 20 and forks = 0 and pr_opens = 0 and issue_opens = 0
+                then true else false
+        end as is_stars_only
+
+    from repo_counts
+)
+
+select
+    repo_id,
+    repo_name,
+    trending_score,
+    stars,
+    forks,
+    pr_opens,
+    issue_opens,
+    releases,
+    pr_reviews,
+    pushes,
+    unique_starrers,
+    unique_forkers,
+    unique_pr_authors,
+    unique_human_actors,
+    fork_to_star_ratio,
+    is_stars_only,
+    first_event_at,
+    last_event_at,
+    current_timestamp as _processed_at
+from scored
+where trending_score > 0
+order by trending_score desc
+    );
+    
+  
+[0m03:45:03.728313 [debug] [Thread-1 (]: SQL status: OK in 0.661 seconds
+[0m03:45:03.729104 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.729279 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+
+    select count(*) as row_count from "warehouse"."main"."gold_trending_repos__dbt_tmp"
+  
+[0m03:45:03.729857 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:45:03.730553 [debug] [Thread-1 (]: Writing runtime sql for node "model.github_signal.gold_trending_repos"
+[0m03:45:03.731208 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.731402 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+
+[0m03:45:03.731607 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:45:03.732001 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.732131 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+copy "warehouse"."main"."gold_trending_repos__dbt_tmp" to 's3://github-signal-raw/gold/trending_repos/data.parquet' (overwrite_or_ignore 1, format parquet)
+[0m03:45:03.764960 [debug] [Thread-1 (]: SQL status: OK in 0.033 seconds
+[0m03:45:03.765747 [debug] [Thread-1 (]: Writing runtime sql for node "model.github_signal.gold_trending_repos"
+[0m03:45:03.766258 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.766428 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+
+      create or replace view "warehouse"."main"."gold_trending_repos__dbt_int" as (
+        select * from read_parquet('s3://github-signal-raw/gold/trending_repos/data.parquet', union_by_name=False)
+        -- if relation is empty, filter by all columns having null values
+        
+      );
+    
+[0m03:45:03.806451 [debug] [Thread-1 (]: SQL status: OK in 0.040 seconds
+[0m03:45:03.808684 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.808894 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+alter view "warehouse"."main"."gold_trending_repos" rename to "gold_trending_repos__dbt_backup"
+[0m03:45:03.809293 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:45:03.810575 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.810715 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+alter view "warehouse"."main"."gold_trending_repos__dbt_int" rename to "gold_trending_repos"
+[0m03:45:03.810993 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:45:03.811439 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: COMMIT
+[0m03:45:03.811570 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.811685 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: COMMIT
+[0m03:45:03.817615 [debug] [Thread-1 (]: SQL status: OK in 0.006 seconds
+[0m03:45:03.818830 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.819028 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+
+      drop view if exists "warehouse"."main"."gold_trending_repos__dbt_backup" cascade
+    
+[0m03:45:03.819486 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:45:03.821041 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.gold_trending_repos"
+[0m03:45:03.821246 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.gold_trending_repos"} */
+
+      drop table if exists "warehouse"."main"."gold_trending_repos__dbt_tmp" cascade
+    
+[0m03:45:03.821971 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m03:45:03.823056 [debug] [Thread-1 (]: On model.github_signal.gold_trending_repos: Close
+[0m03:45:03.823349 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '43d83364-ef0a-4521-a4aa-0ec5fdcf2b0c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a75d650>]}
+[0m03:45:03.823615 [info ] [Thread-1 (]: 2 of 2 OK created sql external model main.gold_trending_repos .................. [[32mOK[0m in 0.77s]
+[0m03:45:03.823822 [debug] [Thread-1 (]: Finished running node model.github_signal.gold_trending_repos
+[0m03:45:03.825302 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:45:03.825433 [debug] [MainThread]: On master: BEGIN
+[0m03:45:03.825534 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m03:45:03.825873 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m03:45:03.826074 [debug] [MainThread]: On master: COMMIT
+[0m03:45:03.826198 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:45:03.826443 [debug] [MainThread]: On master: COMMIT
+[0m03:45:03.826616 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m03:45:03.826718 [debug] [MainThread]: On master: Close
+[0m03:45:03.826855 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m03:45:03.826950 [debug] [MainThread]: Connection 'model.github_signal.gold_trending_repos' was properly closed.
+[0m03:45:03.827144 [info ] [MainThread]: 
+[0m03:45:03.827274 [info ] [MainThread]: Finished running 2 external models, 1 project hook in 0 hours 0 minutes and 19.83 seconds (19.83s).
+[0m03:45:03.827789 [debug] [MainThread]: Command end result
+[0m03:45:03.862976 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/manifest.json
+[0m03:45:03.866929 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/semantic_manifest.json
+[0m03:45:03.872056 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/fredoffei/Documents/github-signal-platform/dbt/target/run_results.json
+[0m03:45:03.872268 [info ] [MainThread]: 
+[0m03:45:03.872520 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m03:45:03.872678 [info ] [MainThread]: 
+[0m03:45:03.873254 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=3
+[0m03:45:03.896113 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 20.361397, "process_in_blocks": "0", "process_kernel_time": 11.540694, "process_mem_max_rss": "3240984576", "process_out_blocks": "0", "process_user_time": 16.339714}
+[0m03:45:03.896550 [debug] [MainThread]: Command `dbt run` succeeded at 03:45:03.896499 after 20.36 seconds
+[0m03:45:03.896807 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a9a36b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a75a8d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a403650>]}
+[0m03:45:03.896976 [debug] [MainThread]: Flushing usage events
+[0m03:45:04.591291 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m03:47:09.137381 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108379fd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1095af750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1095afb10>]}
+
+
+============================== 03:47:09.140408 | 7e4f8a16-f9fa-4587-bfd4-5812ee2dbb20 ==============================
+[0m03:47:09.140408 [info ] [MainThread]: Running with dbt=1.11.17
+[0m03:47:09.140690 [debug] [MainThread]: running dbt with arguments {'empty': 'False', 'printer_width': '80', 'write_json': 'True', 'no_print': 'None', 'profiles_dir': '/Users/fredoffei/Documents/github-signal-platform/dbt', 'use_experimental_parser': 'False', 'invocation_command': 'dbt run --select silver_events', 'quiet': 'False', 'introspect': 'True', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'static_parser': 'True', 'partial_parse': 'True', 'debug': 'False', 'log_format': 'default', 'warn_error': 'None', 'log_path': '/Users/fredoffei/Documents/github-signal-platform/dbt/logs', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'log_cache_events': 'False', 'fail_fast': 'False', 'cache_selected_only': 'False', 'indirect_selection': 'eager'}
+[0m03:47:09.262527 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7e4f8a16-f9fa-4587-bfd4-5812ee2dbb20', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10883d5b0>]}
+[0m03:47:09.285625 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '7e4f8a16-f9fa-4587-bfd4-5812ee2dbb20', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109712be0>]}
+[0m03:47:09.287168 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m03:47:09.328736 [debug] [MainThread]: checksum: 6b6411fb925d7fe017d7428f9d9af996704b52c1bbfb75b401b39f0bcbc3f5dc, vars: {}, profile: , target: , version: 1.11.17
+[0m03:47:09.440140 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m03:47:09.440469 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m03:47:09.440617 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m03:47:09.468360 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '7e4f8a16-f9fa-4587-bfd4-5812ee2dbb20', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1097de550>]}
+[0m03:47:09.521058 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/manifest.json
+[0m03:47:09.522346 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/semantic_manifest.json
+[0m03:47:09.529515 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '7e4f8a16-f9fa-4587-bfd4-5812ee2dbb20', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109cb7f20>]}
+[0m03:47:09.529771 [info ] [MainThread]: Found 6 models, 23 data tests, 1 operation, 2 sources, 513 macros
+[0m03:47:09.529950 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7e4f8a16-f9fa-4587-bfd4-5812ee2dbb20', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109e2b230>]}
+[0m03:47:09.530775 [info ] [MainThread]: 
+[0m03:47:09.530932 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m03:47:09.531044 [info ] [MainThread]: 
+[0m03:47:09.531250 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m03:47:09.531610 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_warehouse'
+[0m03:47:09.568180 [debug] [ThreadPool]: Using duckdb connection "list_warehouse"
+[0m03:47:09.568402 [debug] [ThreadPool]: On list_warehouse: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "list_warehouse"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"warehouse"'
+    
+  
+  
+[0m03:47:09.568527 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m03:47:09.680813 [debug] [ThreadPool]: SQL status: OK in 0.112 seconds
+[0m03:47:09.681530 [debug] [ThreadPool]: On list_warehouse: Close
+[0m03:47:09.681861 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_warehouse, now create_warehouse_main)
+[0m03:47:09.682050 [debug] [ThreadPool]: Creating schema "database: "warehouse"
+schema: "main"
+"
+[0m03:47:09.685518 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m03:47:09.685721 [debug] [ThreadPool]: On create_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "create_warehouse_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='warehouse'
+        and type != 'duckdb'
+    
+  
+[0m03:47:09.685841 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m03:47:09.686560 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m03:47:09.687129 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m03:47:09.687261 [debug] [ThreadPool]: On create_warehouse_main: BEGIN
+[0m03:47:09.687481 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m03:47:09.687598 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m03:47:09.687699 [debug] [ThreadPool]: On create_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "create_warehouse_main"} */
+
+    
+    
+        create schema if not exists "warehouse"."main"
+    
+[0m03:47:09.687972 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m03:47:09.688370 [debug] [ThreadPool]: On create_warehouse_main: COMMIT
+[0m03:47:09.688499 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m03:47:09.688604 [debug] [ThreadPool]: On create_warehouse_main: COMMIT
+[0m03:47:09.688832 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m03:47:09.688964 [debug] [ThreadPool]: On create_warehouse_main: Close
+[0m03:47:09.691440 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_warehouse_main, now list_warehouse_main)
+[0m03:47:09.694071 [debug] [ThreadPool]: Using duckdb connection "list_warehouse_main"
+[0m03:47:09.694262 [debug] [ThreadPool]: On list_warehouse_main: BEGIN
+[0m03:47:09.694373 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m03:47:09.694650 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m03:47:09.694750 [debug] [ThreadPool]: Using duckdb connection "list_warehouse_main"
+[0m03:47:09.694849 [debug] [ThreadPool]: On list_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "list_warehouse_main"} */
+select
+      'warehouse' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'warehouse'
+  
+[0m03:47:09.705055 [debug] [ThreadPool]: SQL status: OK in 0.010 seconds
+[0m03:47:09.705813 [debug] [ThreadPool]: On list_warehouse_main: ROLLBACK
+[0m03:47:09.706682 [debug] [ThreadPool]: On list_warehouse_main: Close
+[0m03:47:09.707340 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7e4f8a16-f9fa-4587-bfd4-5812ee2dbb20', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a02b930>]}
+[0m03:47:09.707604 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:47:09.707734 [debug] [MainThread]: On master: BEGIN
+[0m03:47:09.707837 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m03:47:09.708064 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m03:47:09.708181 [debug] [MainThread]: On master: COMMIT
+[0m03:47:09.708282 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:47:09.708376 [debug] [MainThread]: On master: COMMIT
+[0m03:47:09.708535 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m03:47:09.711576 [debug] [MainThread]: Writing injected SQL for node "operation.github_signal.github_signal-on-run-start-0"
+[0m03:47:09.713636 [info ] [MainThread]: 1 of 1 START hook: github_signal.on-run-start.0 ................................ [RUN]
+[0m03:47:09.713847 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:47:09.713979 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "master"} */
+
+  INSTALL httpfs;
+  LOAD httpfs;
+  CREATE OR REPLACE SECRET minio_s3 (
+    TYPE S3,
+    KEY_ID 'ghsignal',
+    SECRET 'ghsignal_dev_password',
+    REGION 'us-east-1',
+    ENDPOINT 'localhost:9000',
+    URL_STYLE 'path',
+    USE_SSL false
+  );
+
+[0m03:47:09.714672 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m03:47:09.715133 [info ] [MainThread]: 1 of 1 OK hook: github_signal.on-run-start.0 ................................... [[32mOK[0m in 0.01s]
+[0m03:47:09.715347 [info ] [MainThread]: 
+[0m03:47:09.715488 [debug] [MainThread]: On master: Close
+[0m03:47:09.716926 [debug] [Thread-1 (]: Began running node model.github_signal.silver_events
+[0m03:47:09.717166 [info ] [Thread-1 (]: 1 of 1 START sql external model main.silver_events ............................. [RUN]
+[0m03:47:09.717346 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_warehouse_main, now model.github_signal.silver_events)
+[0m03:47:09.717475 [debug] [Thread-1 (]: Began compiling node model.github_signal.silver_events
+[0m03:47:09.719117 [debug] [Thread-1 (]: Writing injected SQL for node "model.github_signal.silver_events"
+[0m03:47:09.719461 [debug] [Thread-1 (]: Began executing node model.github_signal.silver_events
+[0m03:47:09.720271 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:09.720414 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+select database_name, type from duckdb_databases()
+[0m03:47:09.720535 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m03:47:09.721117 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m03:47:09.721771 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:09.721926 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('warehouse')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m03:47:09.725185 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m03:47:09.750393 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:09.750623 [debug] [Thread-1 (]: On model.github_signal.silver_events: BEGIN
+[0m03:47:09.750979 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:47:09.751187 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:09.751373 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+    
+
+    create  table
+      "warehouse"."main"."silver_events__dbt_tmp"
+  
+    
+    as (
+      
+
+with raw as (
+    -- DuckDB reads the full Parquet dataset in one go
+    select *
+    from read_parquet(
+        's3://github-signal-raw/raw/gharchive/**/*.parquet',
+        hive_partitioning = true,
+        union_by_name = true
+    )
+),
+
+parsed as (
+    select
+        -- Identity
+        id as event_id,
+        type as event_type,
+
+        -- Actor
+        actor_id,
+        actor_login,
+        -- Bot detection: GitHub app accounts end with [bot], many service accounts use -bot suffix
+        case
+            when actor_login ilike '%[bot]' then true
+            when actor_login ilike '%-bot' then true
+            when actor_login in ('dependabot', 'renovate', 'github-actions', 'codecov-io') then true
+            else false
+        end as actor_is_bot,
+
+        -- Repo + Org
+        repo_id,
+        repo_name,
+        org_id,
+        org_login,
+
+        -- Time
+        created_at,
+        cast(created_at as date) as event_date,
+        extract(hour from created_at) as event_hour,
+
+        -- Common payload fields (flattened out of JSON for typed access)
+        -- Using try_* to tolerate schema drift across years
+        try_cast(json_extract_string(payload_json, '$.action') as varchar) as payload_action,
+        try_cast(json_extract_string(payload_json, '$.ref') as varchar) as payload_ref,
+        try_cast(json_extract_string(payload_json, '$.ref_type') as varchar) as payload_ref_type,
+        try_cast(json_extract(payload_json, '$.pull_request.number') as bigint) as pr_number,
+        try_cast(json_extract(payload_json, '$.issue.number') as bigint) as issue_number,
+        try_cast(json_extract(payload_json, '$.size') as integer) as push_commits_count,
+        try_cast(json_extract(payload_json, '$.distinct_size') as integer) as push_distinct_commits,
+
+        -- Keep raw payload for downstream enrichment
+        payload_json,
+
+        -- Audit from bronze
+        
+
+        -- Row-number for dedup (keep the most recently ingested version per event_id)
+        row_number() over (
+            partition by id
+            order by created_at desc
+        ) as _rn
+
+    from raw
+    where id is not null
+      and type is not null
+      and created_at is not null
+)
+
+select
+    event_id,
+    event_type,
+    actor_id,
+    actor_login,
+    actor_is_bot,
+    repo_id,
+    repo_name,
+    org_id,
+    org_login,
+    created_at,
+    event_date,
+    event_hour,
+    payload_action,
+    payload_ref,
+    payload_ref_type,
+    pr_number,
+    issue_number,
+    push_commits_count,
+    push_distinct_commits,
+    payload_json,
+    current_timestamp as _processed_at
+from parsed
+where _rn = 1
+    );
+    
+  
+[0m03:47:15.381420 [debug] [Thread-1 (]: SQL status: OK in 5.629 seconds
+[0m03:47:15.384487 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:15.384773 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+    select count(*) as row_count from "warehouse"."main"."silver_events__dbt_tmp"
+  
+[0m03:47:15.401350 [debug] [Thread-1 (]: SQL status: OK in 0.016 seconds
+[0m03:47:15.407675 [debug] [Thread-1 (]: Writing runtime sql for node "model.github_signal.silver_events"
+[0m03:47:15.428349 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:15.429281 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+[0m03:47:15.430774 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:47:15.437621 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:15.438485 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+copy "warehouse"."main"."silver_events__dbt_tmp" to 's3://github-signal-raw/silver/events/data.parquet' (overwrite_or_ignore True, format parquet)
+[0m03:47:27.130488 [debug] [Thread-1 (]: SQL status: OK in 11.690 seconds
+[0m03:47:27.134902 [debug] [Thread-1 (]: Writing runtime sql for node "model.github_signal.silver_events"
+[0m03:47:27.136590 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:27.136953 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      create or replace view "warehouse"."main"."silver_events__dbt_int" as (
+        select * from read_parquet('s3://github-signal-raw/silver/events/data.parquet', union_by_name=False)
+        -- if relation is empty, filter by all columns having null values
+        
+      );
+    
+[0m03:47:27.146461 [debug] [Thread-1 (]: SQL status: OK in 0.009 seconds
+[0m03:47:27.151455 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:27.151649 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+alter view "warehouse"."main"."silver_events" rename to "silver_events__dbt_backup"
+[0m03:47:27.152436 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m03:47:27.153591 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:27.153742 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+alter view "warehouse"."main"."silver_events__dbt_int" rename to "silver_events"
+[0m03:47:27.154000 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:47:27.159469 [debug] [Thread-1 (]: On model.github_signal.silver_events: COMMIT
+[0m03:47:27.159661 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:27.159788 [debug] [Thread-1 (]: On model.github_signal.silver_events: COMMIT
+[0m03:47:27.164632 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m03:47:27.167434 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:27.167612 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      drop view if exists "warehouse"."main"."silver_events__dbt_backup" cascade
+    
+[0m03:47:27.168164 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m03:47:27.169347 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m03:47:27.169509 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      drop table if exists "warehouse"."main"."silver_events__dbt_tmp" cascade
+    
+[0m03:47:27.176270 [debug] [Thread-1 (]: SQL status: OK in 0.007 seconds
+[0m03:47:27.177967 [debug] [Thread-1 (]: On model.github_signal.silver_events: Close
+[0m03:47:27.179717 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7e4f8a16-f9fa-4587-bfd4-5812ee2dbb20', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109e82090>]}
+[0m03:47:27.180231 [info ] [Thread-1 (]: 1 of 1 OK created sql external model main.silver_events ........................ [[32mOK[0m in 17.46s]
+[0m03:47:27.180516 [debug] [Thread-1 (]: Finished running node model.github_signal.silver_events
+[0m03:47:27.182149 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:47:27.182324 [debug] [MainThread]: On master: BEGIN
+[0m03:47:27.182450 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m03:47:27.183027 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m03:47:27.183237 [debug] [MainThread]: On master: COMMIT
+[0m03:47:27.183368 [debug] [MainThread]: Using duckdb connection "master"
+[0m03:47:27.183476 [debug] [MainThread]: On master: COMMIT
+[0m03:47:27.183708 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m03:47:27.183817 [debug] [MainThread]: On master: Close
+[0m03:47:27.183971 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m03:47:27.184075 [debug] [MainThread]: Connection 'model.github_signal.silver_events' was properly closed.
+[0m03:47:27.184239 [info ] [MainThread]: 
+[0m03:47:27.184373 [info ] [MainThread]: Finished running 1 external model, 1 project hook in 0 hours 0 minutes and 17.65 seconds (17.65s).
+[0m03:47:27.185078 [debug] [MainThread]: Command end result
+[0m03:47:27.201793 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/manifest.json
+[0m03:47:27.204044 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/semantic_manifest.json
+[0m03:47:27.207049 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/fredoffei/Documents/github-signal-platform/dbt/target/run_results.json
+[0m03:47:27.207191 [info ] [MainThread]: 
+[0m03:47:27.207388 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m03:47:27.207502 [info ] [MainThread]: 
+[0m03:47:27.207655 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=2
+[0m03:47:27.209901 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 18.109163, "process_in_blocks": "0", "process_kernel_time": 8.382794, "process_mem_max_rss": "3794010112", "process_out_blocks": "0", "process_user_time": 13.885415}
+[0m03:47:27.210254 [debug] [MainThread]: Command `dbt run` succeeded at 03:47:27.210195 after 18.11 seconds
+[0m03:47:27.210540 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a07e830>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a252d50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a2528f0>]}
+[0m03:47:27.210701 [debug] [MainThread]: Flushing usage events
+[0m03:47:27.826914 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:22:35.818783 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108ac1fd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109cf7750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109cf7b10>]}
+
+
+============================== 00:22:35.821833 | 7529fdf4-f909-44b6-a593-9f775325cef5 ==============================
+[0m00:22:35.821833 [info ] [MainThread]: Running with dbt=1.11.17
+[0m00:22:35.822199 [debug] [MainThread]: running dbt with arguments {'no_print': 'None', 'partial_parse': 'True', 'printer_width': '80', 'invocation_command': 'dbt run --select silver_events', 'debug': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'introspect': 'True', 'target_path': 'None', 'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'static_parser': 'True', 'profiles_dir': '/Users/fredoffei/Documents/github-signal-platform/dbt', 'quiet': 'False', 'use_colors': 'True', 'log_cache_events': 'False', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'log_format': 'default', 'log_path': '/Users/fredoffei/Documents/github-signal-platform/dbt/logs', 'indirect_selection': 'eager', 'empty': 'False', 'cache_selected_only': 'False', 'warn_error': 'None'}
+[0m00:22:35.941013 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7529fdf4-f909-44b6-a593-9f775325cef5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108f815b0>]}
+[0m00:22:35.964419 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '7529fdf4-f909-44b6-a593-9f775325cef5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109e5abe0>]}
+[0m00:22:35.966158 [info ] [MainThread]: Registered adapter: duckdb=1.11.1
+[0m00:22:36.009084 [debug] [MainThread]: checksum: 6b6411fb925d7fe017d7428f9d9af996704b52c1bbfb75b401b39f0bcbc3f5dc, vars: {}, profile: , target: , version: 1.11.17
+[0m00:22:36.119391 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m00:22:36.119639 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m00:22:36.119765 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m00:22:36.146408 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '7529fdf4-f909-44b6-a593-9f775325cef5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109f1e550>]}
+[0m00:22:36.198410 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/manifest.json
+[0m00:22:36.199756 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/semantic_manifest.json
+[0m00:22:36.207732 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '7529fdf4-f909-44b6-a593-9f775325cef5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a3fbf20>]}
+[0m00:22:36.207988 [info ] [MainThread]: Found 6 models, 23 data tests, 1 operation, 2 sources, 513 macros
+[0m00:22:36.208139 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7529fdf4-f909-44b6-a593-9f775325cef5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a573230>]}
+[0m00:22:36.208967 [info ] [MainThread]: 
+[0m00:22:36.209154 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m00:22:36.209297 [info ] [MainThread]: 
+[0m00:22:36.209519 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m00:22:36.209907 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_warehouse'
+[0m00:22:36.242944 [debug] [ThreadPool]: Using duckdb connection "list_warehouse"
+[0m00:22:36.243194 [debug] [ThreadPool]: On list_warehouse: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "list_warehouse"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"warehouse"'
+    
+  
+  
+[0m00:22:36.243362 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:22:36.387148 [debug] [ThreadPool]: SQL status: OK in 0.144 seconds
+[0m00:22:36.387923 [debug] [ThreadPool]: On list_warehouse: Close
+[0m00:22:36.388452 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_warehouse, now create_warehouse_main)
+[0m00:22:36.388708 [debug] [ThreadPool]: Creating schema "database: "warehouse"
+schema: "main"
+"
+[0m00:22:36.392145 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m00:22:36.392339 [debug] [ThreadPool]: On create_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "create_warehouse_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='warehouse'
+        and type != 'duckdb'
+    
+  
+[0m00:22:36.392455 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m00:22:36.394359 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m00:22:36.395023 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m00:22:36.395174 [debug] [ThreadPool]: On create_warehouse_main: BEGIN
+[0m00:22:36.395682 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m00:22:36.395787 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m00:22:36.395892 [debug] [ThreadPool]: On create_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "create_warehouse_main"} */
+
+    
+    
+        create schema if not exists "warehouse"."main"
+    
+[0m00:22:36.396318 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m00:22:36.396682 [debug] [ThreadPool]: On create_warehouse_main: COMMIT
+[0m00:22:36.396807 [debug] [ThreadPool]: Using duckdb connection "create_warehouse_main"
+[0m00:22:36.396912 [debug] [ThreadPool]: On create_warehouse_main: COMMIT
+[0m00:22:36.397076 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m00:22:36.397187 [debug] [ThreadPool]: On create_warehouse_main: Close
+[0m00:22:36.399504 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_warehouse_main, now list_warehouse_main)
+[0m00:22:36.402295 [debug] [ThreadPool]: Using duckdb connection "list_warehouse_main"
+[0m00:22:36.402506 [debug] [ThreadPool]: On list_warehouse_main: BEGIN
+[0m00:22:36.402627 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m00:22:36.402968 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m00:22:36.403132 [debug] [ThreadPool]: Using duckdb connection "list_warehouse_main"
+[0m00:22:36.403264 [debug] [ThreadPool]: On list_warehouse_main: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "list_warehouse_main"} */
+select
+      'warehouse' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'warehouse'
+  
+[0m00:22:36.418197 [debug] [ThreadPool]: SQL status: OK in 0.015 seconds
+[0m00:22:36.419427 [debug] [ThreadPool]: On list_warehouse_main: ROLLBACK
+[0m00:22:36.421175 [debug] [ThreadPool]: On list_warehouse_main: Close
+[0m00:22:36.421760 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7529fdf4-f909-44b6-a593-9f775325cef5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a773930>]}
+[0m00:22:36.422017 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:22:36.422138 [debug] [MainThread]: On master: BEGIN
+[0m00:22:36.422332 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:22:36.422674 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m00:22:36.422845 [debug] [MainThread]: On master: COMMIT
+[0m00:22:36.422967 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:22:36.423071 [debug] [MainThread]: On master: COMMIT
+[0m00:22:36.423266 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m00:22:36.426439 [debug] [MainThread]: Writing injected SQL for node "operation.github_signal.github_signal-on-run-start-0"
+[0m00:22:36.428634 [info ] [MainThread]: 1 of 1 START hook: github_signal.on-run-start.0 ................................ [RUN]
+[0m00:22:36.428873 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:22:36.429011 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "connection_name": "master"} */
+
+  INSTALL httpfs;
+  LOAD httpfs;
+  CREATE OR REPLACE SECRET minio_s3 (
+    TYPE S3,
+    KEY_ID 'ghsignal',
+    SECRET 'ghsignal_dev_password',
+    REGION 'us-east-1',
+    ENDPOINT 'localhost:9000',
+    URL_STYLE 'path',
+    USE_SSL false
+  );
+
+[0m00:22:36.429757 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m00:22:36.430167 [info ] [MainThread]: 1 of 1 OK hook: github_signal.on-run-start.0 ................................... [[32mOK[0m in 0.01s]
+[0m00:22:36.430300 [info ] [MainThread]: 
+[0m00:22:36.430426 [debug] [MainThread]: On master: Close
+[0m00:22:36.431762 [debug] [Thread-1 (]: Began running node model.github_signal.silver_events
+[0m00:22:36.432006 [info ] [Thread-1 (]: 1 of 1 START sql external model main.silver_events ............................. [RUN]
+[0m00:22:36.432198 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_warehouse_main, now model.github_signal.silver_events)
+[0m00:22:36.432330 [debug] [Thread-1 (]: Began compiling node model.github_signal.silver_events
+[0m00:22:36.434003 [debug] [Thread-1 (]: Writing injected SQL for node "model.github_signal.silver_events"
+[0m00:22:36.434331 [debug] [Thread-1 (]: Began executing node model.github_signal.silver_events
+[0m00:22:36.435267 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:36.435453 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+select database_name, type from duckdb_databases()
+[0m00:22:36.435602 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m00:22:36.436200 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m00:22:36.437063 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:36.437248 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+                    select table_name, constraint_type from duckdb_constraints()
+                    where lower(database_name) = lower('warehouse')
+                      and lower(schema_name) = lower('main')
+                      and constraint_type in ('PRIMARY KEY', 'UNIQUE', 'FOREIGN KEY')
+                    
+[0m00:22:36.441652 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m00:22:36.467637 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:36.467892 [debug] [Thread-1 (]: On model.github_signal.silver_events: BEGIN
+[0m00:22:36.468263 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m00:22:36.468430 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:36.468601 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+    
+
+    create  table
+      "warehouse"."main"."silver_events__dbt_tmp"
+  
+    
+    as (
+      
+
+with raw as (
+    -- DuckDB reads the full Parquet dataset in one go
+    select *
+    from read_parquet(
+        's3://github-signal-raw/raw/gharchive/**/*.parquet',
+        hive_partitioning = true,
+        union_by_name = true
+    )
+),
+
+parsed as (
+    select
+        -- Identity
+        id as event_id,
+        type as event_type,
+
+        -- Actor
+        actor_id,
+        actor_login,
+        -- Bot detection: GitHub app accounts end with [bot], many service accounts use -bot suffix
+        case
+            when actor_login ilike '%[bot]' then true
+            when actor_login ilike '%-bot' then true
+            when actor_login in ('dependabot', 'renovate', 'github-actions', 'codecov-io') then true
+            else false
+        end as actor_is_bot,
+
+        -- Repo + Org
+        repo_id,
+        repo_name,
+        org_id,
+        org_login,
+
+        -- Time
+        created_at,
+        cast(created_at as date) as event_date,
+        extract(hour from created_at) as event_hour,
+
+        -- Common payload fields (flattened out of JSON for typed access)
+        -- Using try_* to tolerate schema drift across years
+        try_cast(json_extract_string(payload_json, '$.action') as varchar) as payload_action,
+        try_cast(json_extract_string(payload_json, '$.ref') as varchar) as payload_ref,
+        try_cast(json_extract_string(payload_json, '$.ref_type') as varchar) as payload_ref_type,
+        try_cast(json_extract(payload_json, '$.pull_request.number') as bigint) as pr_number,
+        try_cast(json_extract(payload_json, '$.issue.number') as bigint) as issue_number,
+        try_cast(json_extract(payload_json, '$.size') as integer) as push_commits_count,
+        try_cast(json_extract(payload_json, '$.distinct_size') as integer) as push_distinct_commits,
+
+        -- Keep raw payload for downstream enrichment
+        payload_json,
+
+        -- Audit from bronze
+        
+
+        -- Row-number for dedup (keep the most recently ingested version per event_id)
+        row_number() over (
+            partition by id
+            order by created_at desc
+        ) as _rn
+
+    from raw
+    where id is not null
+      and type is not null
+      and created_at is not null
+)
+
+select
+    event_id,
+    event_type,
+    actor_id,
+    actor_login,
+    actor_is_bot,
+    repo_id,
+    repo_name,
+    org_id,
+    org_login,
+    created_at,
+    event_date,
+    event_hour,
+    payload_action,
+    payload_ref,
+    payload_ref_type,
+    pr_number,
+    issue_number,
+    push_commits_count,
+    push_distinct_commits,
+    payload_json,
+    current_timestamp as _processed_at
+from parsed
+where _rn = 1
+    );
+    
+  
+[0m00:22:43.087244 [debug] [Thread-1 (]: SQL status: OK in 6.617 seconds
+[0m00:22:43.091987 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:43.092283 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+    select count(*) as row_count from "warehouse"."main"."silver_events__dbt_tmp"
+  
+[0m00:22:43.094738 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m00:22:43.097727 [debug] [Thread-1 (]: Writing runtime sql for node "model.github_signal.silver_events"
+[0m00:22:43.099227 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:43.099452 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+[0m00:22:43.099655 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m00:22:43.102419 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:43.102704 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+copy "warehouse"."main"."silver_events__dbt_tmp" to 's3://github-signal-raw/silver/events/data.parquet' (overwrite_or_ignore True, format parquet)
+[0m00:22:55.128084 [debug] [Thread-1 (]: SQL status: OK in 12.024 seconds
+[0m00:22:55.131146 [debug] [Thread-1 (]: Writing runtime sql for node "model.github_signal.silver_events"
+[0m00:22:55.132339 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:55.132505 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      create or replace view "warehouse"."main"."silver_events__dbt_int" as (
+        select * from read_parquet('s3://github-signal-raw/silver/events/data.parquet', union_by_name=False)
+        -- if relation is empty, filter by all columns having null values
+        
+      );
+    
+[0m00:22:55.140905 [debug] [Thread-1 (]: SQL status: OK in 0.008 seconds
+[0m00:22:55.154182 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:55.154438 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+alter view "warehouse"."main"."silver_events" rename to "silver_events__dbt_backup"
+[0m00:22:55.155727 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m00:22:55.157048 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:55.157204 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+alter view "warehouse"."main"."silver_events__dbt_int" rename to "silver_events"
+[0m00:22:55.157499 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m00:22:55.163719 [debug] [Thread-1 (]: On model.github_signal.silver_events: COMMIT
+[0m00:22:55.163944 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:55.164076 [debug] [Thread-1 (]: On model.github_signal.silver_events: COMMIT
+[0m00:22:55.261696 [debug] [Thread-1 (]: SQL status: OK in 0.097 seconds
+[0m00:22:55.264585 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:55.264756 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      drop view if exists "warehouse"."main"."silver_events__dbt_backup" cascade
+    
+[0m00:22:55.265902 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m00:22:55.267055 [debug] [Thread-1 (]: Using duckdb connection "model.github_signal.silver_events"
+[0m00:22:55.267205 [debug] [Thread-1 (]: On model.github_signal.silver_events: /* {"app": "dbt", "dbt_version": "1.11.17", "profile_name": "github_signal", "target_name": "dev", "node_id": "model.github_signal.silver_events"} */
+
+      drop table if exists "warehouse"."main"."silver_events__dbt_tmp" cascade
+    
+[0m00:22:55.277678 [debug] [Thread-1 (]: SQL status: OK in 0.010 seconds
+[0m00:22:55.291493 [debug] [Thread-1 (]: On model.github_signal.silver_events: Close
+[0m00:22:55.297335 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7529fdf4-f909-44b6-a593-9f775325cef5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a5ca090>]}
+[0m00:22:55.297941 [info ] [Thread-1 (]: 1 of 1 OK created sql external model main.silver_events ........................ [[32mOK[0m in 18.86s]
+[0m00:22:55.298249 [debug] [Thread-1 (]: Finished running node model.github_signal.silver_events
+[0m00:22:55.307653 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:22:55.307861 [debug] [MainThread]: On master: BEGIN
+[0m00:22:55.309798 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m00:22:55.310382 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m00:22:55.310668 [debug] [MainThread]: On master: COMMIT
+[0m00:22:55.310841 [debug] [MainThread]: Using duckdb connection "master"
+[0m00:22:55.311040 [debug] [MainThread]: On master: COMMIT
+[0m00:22:55.311332 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m00:22:55.311461 [debug] [MainThread]: On master: Close
+[0m00:22:55.311634 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m00:22:55.311741 [debug] [MainThread]: Connection 'model.github_signal.silver_events' was properly closed.
+[0m00:22:55.311904 [info ] [MainThread]: 
+[0m00:22:55.312046 [info ] [MainThread]: Finished running 1 external model, 1 project hook in 0 hours 0 minutes and 19.10 seconds (19.10s).
+[0m00:22:55.312454 [debug] [MainThread]: Command end result
+[0m00:22:55.333749 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/manifest.json
+[0m00:22:55.346475 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/fredoffei/Documents/github-signal-platform/dbt/target/semantic_manifest.json
+[0m00:22:55.350188 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/fredoffei/Documents/github-signal-platform/dbt/target/run_results.json
+[0m00:22:55.350367 [info ] [MainThread]: 
+[0m00:22:55.350665 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m00:22:55.350822 [info ] [MainThread]: 
+[0m00:22:55.350991 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=2
+[0m00:22:55.389965 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 19.611427, "process_in_blocks": "0", "process_kernel_time": 11.915821, "process_mem_max_rss": "3191472128", "process_out_blocks": "0", "process_user_time": 15.57219}
+[0m00:22:55.390630 [debug] [MainThread]: Command `dbt run` succeeded at 00:22:55.390517 after 19.61 seconds
+[0m00:22:55.390955 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a7c6830>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a9a2d50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a9a28f0>]}
+[0m00:22:55.391138 [debug] [MainThread]: Flushing usage events
+[0m00:22:56.094080 [debug] [MainThread]: An error was encountered while trying to flush usage events
