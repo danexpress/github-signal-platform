@@ -13,3 +13,6 @@ frontend/node_modules/
 stmt/web/static/app/
 .env.staging
 .env.production
+
+# Local project report (not for the repo)
+github-signal-platform-report.md
